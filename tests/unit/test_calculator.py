@@ -1,36 +1,56 @@
-"""
-Unit Tests for Calculator
-Students start with 2 passing tests, then add more
-"""
+# tests/unit/test_calculator.py
+
 import pytest
-from src.calculator import add, divide, subtract
+
+# Import all the functions from your calculator.py file
+from calculator import add, subtract, multiply, divide
 
 class TestBasicOperations:
-    """Test basic arithmetic operations"""
-    
+    """Test suite for basic arithmetic operations (add and subtract)."""
+
     def test_add_positive_numbers(self):
-        """Test adding positive numbers"""
+        """Test adding positive numbers."""
         assert add(2, 3) == 5
-        assert add(10, 15) == 25
-    
+        assert add(100, 200) == 300
+
+    def test_add_negative_numbers(self):
+        """Test adding negative numbers."""
+        assert add(-1, -1) == -2
+        assert add(-5, 3) == -2
+
     def test_subtract_positive_numbers(self):
-        """Test subtracting positive numbers"""
-        assert subtract(5, 3) == 2
-        assert subtract(10, 4) == 6
+        """Test subtracting positive numbers."""
+        assert subtract(5, 2) == 3
+        assert subtract(10, 5) == 5
+
+    def test_subtract_negative_numbers(self):
+        """Test subtracting negative numbers."""
+        assert subtract(-1, -1) == 0
+        assert subtract(-5, -3) == -2
+        assert subtract(5, -3) == 8
+
 
 class TestMultiplyDivideWithValidation:
-    """Test multiplication and division with input validation."""
-    
+    """Test suite for multiplication and division, including input validation."""
+
+    # Note: We can add tests for correct multiplication/division if needed,
+    # but here we focus on the validation tests from your errors.
+
     def test_multiply_input_validation(self):
-        """Test multiply rejects non-numeric inputs."""
+        """Test that multiply rejects non-numeric inputs."""
         with pytest.raises(TypeError, match="Both arguments must be numbers"):
             multiply("5", 3)
         with pytest.raises(TypeError, match="Both arguments must be numbers"):
             multiply(5, "3")
-    
+
     def test_divide_input_validation(self):
-        """Test divide rejects non-numeric inputs."""
-        with pytest.raises(TypeError, match="Division requires numeric inputs"):
+        """Test that divide rejects non-numeric inputs."""
+        with pytest.raises(TypeError, match="Both arguments must be numbers"):
+            divide(10, "2")
+        with pytest.raises(TypeError, match="Both arguments must be numbers"):
             divide("10", 2)
 
-# TODO: Students will add TestMultiplyDivide class
+    def test_divide_by_zero(self):
+        """Test that divide correctly raises an error when dividing by zero."""
+        with pytest.raises(ValueError, match="Cannot divide by zero"):
+            divide(10, 0)
